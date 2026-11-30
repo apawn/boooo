@@ -1,21 +1,27 @@
-import json,re,zipfile,hashlib
+import json,re,zipfile,hashlib,sys
 from pathlib import Path
 from urllib.request import urlopen,Request
 from urllib.parse import urlencode,urlsplit,unquote,parse_qs
 from lxml import html,etree
 root=Path(__file__).resolve().parents[2];base='http://127.0.0.1:4317'
-books=[p.parent.parent for p in root.glob('*/meta_data/import.json')]
+books=[p.parent.parent for p in root.glob('*/meta_data/import.json') if not sys.argv[1:] or p.parent.parent.name in sys.argv[1:]]
 cache={};links=[];images=set();count=0;epubcount=0
 norm=lambda t:re.sub(r'\s+','',t)
 for book in books:
  report=json.loads((book/'meta_data/import.json').read_text())
  expected={}
  if report['format'] in ('epub','mobi'):
-  source=book/report['extracted_epub'] if report['format']=='mobi' else report['source']
+  source=book/report['extracted_epub'] if report['format']=='mobi' else book/Path(report['source'])
   with zipfile.ZipFile(source) as z:
    for d in report['documents']:
     doc=etree.fromstring(z.read(d['source']),etree.XMLParser(resolve_entities=False,no_network=True));body=doc.find('{*}body')
-    expected[d['output']]=expected.get(d['output'],'')+norm(''.join(body.itertext()))
+    if 'source_child_range' in d:
+     start,end=d['source_child_range']
+     original=(body.text or '') if start==0 else ''
+     original+=''.join(etree.tostring(child,encoding='unicode',method='text') for child in list(body)[start:end])
+    else:original=''.join(body.itertext())
+    assert hashlib.sha256(norm(original).encode()).hexdigest()==d['text_sha256'],('source_text_hash_mismatch',book.name,d['output'])
+    expected[d['output']]=expected.get(d['output'],'')+norm(original)
  for f in sorted(book.glob('*.md')):
   if f.name.startswith('00-'):continue
   url=base+'/?'+urlencode({'book':book.name,'chapter':f.name})

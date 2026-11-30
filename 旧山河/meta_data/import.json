@@ -1,0 +1,435 @@
+{
+  "format": "epub",
+  "source": "旧山河.epub",
+  "source_sha256": "5232f997f21f46995f0d8448acb72877dcab7449c902c3f3df13c219b9f08471",
+  "method": "Original XHTML text and paragraph/table/footnote structure; no paraphrasing or OCR",
+  "spine_documents": 60,
+  "documents_imported": 60,
+  "chapters": 60,
+  "images": 2,
+  "all_text_equal": true,
+  "unresolved_links": [],
+  "documents": [
+    {
+      "source": "titlepage.xhtml",
+      "output": "01-封面.md",
+      "characters_without_whitespace": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_000.html",
+      "output": "02-扉页.md",
+      "characters_without_whitespace": 11,
+      "text_sha256": "41eb3888c9e41062ac97dba416e1b07709bbdd4652515bc18e6b7b10079b1f1b",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_001.html",
+      "output": "03-版权页.md",
+      "characters_without_whitespace": 166,
+      "text_sha256": "1d1bf1d4b392fe0904fb183943980cbfeb54b4444a908c4f3ea2f4a95e36263a",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_002.html",
+      "output": "04-目录.md",
+      "characters_without_whitespace": 289,
+      "text_sha256": "439f92ead4e843153ee0276a01661277cbca3485217b5dca087e3afca4e32ce8",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_003.html",
+      "output": "05-序 红旗未曾下过这只蛋.md",
+      "characters_without_whitespace": 1885,
+      "text_sha256": "90fdca4158fe996e8fbbfdb47051735c64e93254db6f5a39a426b4d7f4c53438",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_004.html",
+      "output": "06-鸿罹.md",
+      "characters_without_whitespace": 1557,
+      "text_sha256": "ff44389761cc6599b5022204b14fbed405f07a09928e04bb37676b5723b05bb0",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_005.html",
+      "output": "07-摸—烟—兔.md",
+      "characters_without_whitespace": 1575,
+      "text_sha256": "6f9d66acebbf04ab17f2f77dc7e1e83aca21009f8a78d329272712fcaac34d39",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_006.html",
+      "output": "08-李贽的自由.md",
+      "characters_without_whitespace": 1594,
+      "text_sha256": "bdf9ab39eb8a70e235cc690628bd05773a3445302288a86edc0b6dd485534cc0",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_007.html",
+      "output": "09-有电报机的成吉思汗.md",
+      "characters_without_whitespace": 1603,
+      "text_sha256": "ffb3bfbf8371318615e1eea85267c14b8160bd5a5b2cc29e78fc2337e9c3a8d9",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_008.html",
+      "output": "10-怎么办.md",
+      "characters_without_whitespace": 1697,
+      "text_sha256": "2f0c1b07e020c7a7fecee830815d6ea1810de98f06f0077d6299c0172209a0ff",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_009.html",
+      "output": "11-鲋人.md",
+      "characters_without_whitespace": 1582,
+      "text_sha256": "ec71e002b221c70f4586b6b755c403717dd859a73d18b630cbc9b1b96311276e",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_010.html",
+      "output": "12-无名英雄.md",
+      "characters_without_whitespace": 1638,
+      "text_sha256": "eaf0e625098c0b4221c8f4a8f46db192a1e0c1685ad0e2b4b2b958d7c351f458",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_011.html",
+      "output": "13-亚战争.md",
+      "characters_without_whitespace": 1638,
+      "text_sha256": "fa1a718f3f17bd3fafe8e6eed23a2dfbde1a4051e6cab34cdd14265768e08589",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_012.html",
+      "output": "14-三星期.md",
+      "characters_without_whitespace": 1558,
+      "text_sha256": "941f31cd5ece8a8d796cb6a2ebf8bd6caf4bbaed2083fc7a90ff2b60173b9567",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_013.html",
+      "output": "15-一网不捞鱼.md",
+      "characters_without_whitespace": 1543,
+      "text_sha256": "c143fe7c9bc41f227d525baac154461a5835f3b8fd84d057206dc68eff07e794",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_014.html",
+      "output": "16-至今犹忆鲍敬言.md",
+      "characters_without_whitespace": 1513,
+      "text_sha256": "bb716faf282b61b771089141b2d421933ae50dd07d54f2b2d487a05c14921a8e",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_015.html",
+      "output": "17-躲不起.md",
+      "characters_without_whitespace": 1635,
+      "text_sha256": "7a105b094277f2a5deff0bb77ab938bbd79de371558f75f8f20694dcfb8b2ebb",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_016.html",
+      "output": "18-匹夫不可夺志.md",
+      "characters_without_whitespace": 1644,
+      "text_sha256": "634936e33a187d2fc1fd1ed97dcd111492d33f8af6c03884ab1779cf46317124",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_017.html",
+      "output": "19-悖入悖出.md",
+      "characters_without_whitespace": 1603,
+      "text_sha256": "4138cff7fa6c3ccd5a5d19402a804a76665be08f6c2e25dbc35e7708cc353bd5",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_018.html",
+      "output": "20-贾谊吊屈原.md",
+      "characters_without_whitespace": 1594,
+      "text_sha256": "325a5d50600003db4679e6209d0c8895eb87c59ac0a72fca2e655a679d07e9bd",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_019.html",
+      "output": "21-数典忘祖.md",
+      "characters_without_whitespace": 1613,
+      "text_sha256": "cf97263080ebe869022ecf5945699bb53c3ab2b9cc5886b6b1a6d1457f6cb572",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_020.html",
+      "output": "22-诗礼发冢.md",
+      "characters_without_whitespace": 1588,
+      "text_sha256": "3f60b96245e8662fce30509b0072bb0da6544b18bdc1f280de6fc5ef99107eaa",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_021.html",
+      "output": "23-黄帝的子孙.md",
+      "characters_without_whitespace": 1596,
+      "text_sha256": "4cf72250966239eb3b4f17f6318e7873f4c35b65f3ea666bc8608c08be030845",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_022.html",
+      "output": "24-知其不可而想之.md",
+      "characters_without_whitespace": 1606,
+      "text_sha256": "a3979d352afff63967db98db3bbb8838747bf12df9e03e0327f20154d37c22ce",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_023.html",
+      "output": "25-救星魏忠贤.md",
+      "characters_without_whitespace": 1556,
+      "text_sha256": "77d32b4856cf3e7019e03bf35d2e99868f654fae9f02ece2dbdff553e1304ad6",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_024.html",
+      "output": "26-菜刀公孙弘.md",
+      "characters_without_whitespace": 1596,
+      "text_sha256": "b39f6ad7068f02a684b4febd629c73b82c12fa69dece6ba52ae620a4ca58f077",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_025.html",
+      "output": "27-恶之华.md",
+      "characters_without_whitespace": 1611,
+      "text_sha256": "74598ffc57d56d3114844175de1e3c010f0248135285afb54c87b3fcc1a45936",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_026.html",
+      "output": "28-一日快活.md",
+      "characters_without_whitespace": 1780,
+      "text_sha256": "cac9f778cf896cfb9b276be619364c734f2c96100614fd88d8fd1d4ab51434c7",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_027.html",
+      "output": "29-性格决定命运.md",
+      "characters_without_whitespace": 1857,
+      "text_sha256": "fd3a567d680107c8982bf2441396222a4c94495d113e17ebd427c379a78a0c2c",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_028.html",
+      "output": "30-知所炯戒.md",
+      "characters_without_whitespace": 1799,
+      "text_sha256": "d5f0c2082823fd48edd9204e9e9203385dcee53d93a70b34d23112a752d75f36",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_029.html",
+      "output": "31-寓禁于征.md",
+      "characters_without_whitespace": 1725,
+      "text_sha256": "03723d5d76c807434fd2f7a5a9db750cb5de601960f5d336592a22bc1a4b3688",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_030.html",
+      "output": "32-恨无王陵母.md",
+      "characters_without_whitespace": 1763,
+      "text_sha256": "9a916a777fc27d17383e51730756b891697f16a5d2c89408dceaf46af9d8970d",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_031.html",
+      "output": "33-胡化.md",
+      "characters_without_whitespace": 1693,
+      "text_sha256": "939559126bd374053a4696d0d949ce7d73ef7bb4015df3cf300d1ac5f0d34fc6",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_032.html",
+      "output": "34-愚昧也是力量.md",
+      "characters_without_whitespace": 1693,
+      "text_sha256": "12cc019d2aec6afdc15dc6cc8be64d3e1e9708cc5d97e846d564e2b4c636f680",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_033.html",
+      "output": "35-以己之恶，成人之美.md",
+      "characters_without_whitespace": 1717,
+      "text_sha256": "87b76baa9fe5a4adcc00b2b66c689aaf1131120fbace8bde98fb7973ac294b14",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_034.html",
+      "output": "36-莫入冤谷.md",
+      "characters_without_whitespace": 1711,
+      "text_sha256": "e7555ec69a37c3c636285583fece3fa5feb0eaeb592c91c3f42f8be69ecf8709",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_035.html",
+      "output": "37-纣之不善.md",
+      "characters_without_whitespace": 1752,
+      "text_sha256": "af13cd5e7dcf74eb5d197c81835177172b3004cb3059e1dad4ede372ef71bb1c",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_036.html",
+      "output": "38-自己靠不住.md",
+      "characters_without_whitespace": 1773,
+      "text_sha256": "a6b2a926a6da21b88bfd9945a467f7694b7666f1bcaf9d5902b672eb17f86467",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_037.html",
+      "output": "39-一毛.md",
+      "characters_without_whitespace": 1708,
+      "text_sha256": "4a6fe99cbfb518ce7d6ed153728178189a2241d4719b0196ccf595cfc009862e",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_038.html",
+      "output": "40-游刃.md",
+      "characters_without_whitespace": 1705,
+      "text_sha256": "3d686d2df0f6c9d2d303ed1b831ad3dbbabeccc9c0f4d66bbdc7c5467402990c",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_039.html",
+      "output": "41-秀才，奴才，董其昌.md",
+      "characters_without_whitespace": 1710,
+      "text_sha256": "16d739b55f228bd340f2f90b9b8f95fa6947897700a2ddb19305aa635ea2e72b",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_040.html",
+      "output": "42-移羞做怒.md",
+      "characters_without_whitespace": 1695,
+      "text_sha256": "1009b73fcde76d9e9f28f6969efe2dd1f033d7a7effeab26c0c0c79c7d810a48",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_041.html",
+      "output": "43-吴三桂的信.md",
+      "characters_without_whitespace": 1704,
+      "text_sha256": "aaaafa1fa04a1b8e173ff725560a6dd222a5523f41035e43488ee065282144ef",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_042.html",
+      "output": "44-百姓不仁，亦以圣人为刍狗.md",
+      "characters_without_whitespace": 1641,
+      "text_sha256": "6ea6161045335568d1bef20e7143b2602d0d202e5b96008e971b92d39a0f9371",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_043.html",
+      "output": "45-果然名教罪人.md",
+      "characters_without_whitespace": 1699,
+      "text_sha256": "3a89f0f8d9b5a68d00816b64a720a05b3f1fcf2455a12bf8f7ffcd998f398a2e",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_044.html",
+      "output": "46-生命在于运动.md",
+      "characters_without_whitespace": 1733,
+      "text_sha256": "0004ff1ef3dec7cbcf2baf2278e6309739b2f5444919388fa319117c87f94f3c",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_045.html",
+      "output": "47-卿本贼人.md",
+      "characters_without_whitespace": 1727,
+      "text_sha256": "76f1ebe01691297a8d6c63c14e2defa2cb453fe6f94d09567c4bfd05cf51a148",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_046.html",
+      "output": "48-以师为吏.md",
+      "characters_without_whitespace": 1626,
+      "text_sha256": "df8f488a09f156f43157f10a2faeceb9abb4e32cc72dc32130e2116766fcb9dc",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_047.html",
+      "output": "49-彼此即是非.md",
+      "characters_without_whitespace": 1720,
+      "text_sha256": "74d2cc6b9f80e5edbf41225a864666360da2aefdb026b2c6ccf58fc3d8beff2b",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_048.html",
+      "output": "50-此一时彼一时.md",
+      "characters_without_whitespace": 1556,
+      "text_sha256": "1a1d15c2ced27d79f62336f6dcb145d0272dc4a9e8fc86f64c5398e3bf924141",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_049.html",
+      "output": "51-世风越俗，雅人过得越好.md",
+      "characters_without_whitespace": 1611,
+      "text_sha256": "0ef17d86bf8873c1085c8bebaaf56c57c6aa589b702d27939ba28b16654f502a",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_050.html",
+      "output": "52-生女必强撼.md",
+      "characters_without_whitespace": 1652,
+      "text_sha256": "e6bc3dcadb1609f84d232e7118274085693815e6a63432d126edcac179d2e1e2",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_051.html",
+      "output": "53-制造小人.md",
+      "characters_without_whitespace": 1674,
+      "text_sha256": "ecd401efeb2e9cbd101b1a323c2a0d29986848ba23a8a4810b24f9566e8faf76",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_052.html",
+      "output": "54-人心唯危.md",
+      "characters_without_whitespace": 1637,
+      "text_sha256": "5ed9d64990cb3ecae60f06b47fd061513025c72650eee0dfd46cb4f0b8f560d4",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_053.html",
+      "output": "55-皇帝也有可爱的.md",
+      "characters_without_whitespace": 1727,
+      "text_sha256": "c42d503aeeca4dac3e12ad5d5e17a066ae9b074d9db252b10bd79e96356b5f7a",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_054.html",
+      "output": "56-放纵的权利.md",
+      "characters_without_whitespace": 1700,
+      "text_sha256": "897a72adda304ef3f487c99d89fb7eae1d66196105d543b775374261671cb640",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_055.html",
+      "output": "57-打严嵩.md",
+      "characters_without_whitespace": 1655,
+      "text_sha256": "7baf2ead0165f279b91cb27f0f84231a8383f92018d211220ff9d1fcfe7b7496",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_056.html",
+      "output": "58-凡忠必愚.md",
+      "characters_without_whitespace": 1692,
+      "text_sha256": "e08a5925b03f58fcff1cc9240ff5b94bf32466e5efb5b6eaba61d17ef8b235a2",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_057.html",
+      "output": "59-旧山河.md",
+      "characters_without_whitespace": 292,
+      "text_sha256": "c55bd7fa2891debb2394a98ae861e107996cae9b3fbabb0c1d50d31821c48c64",
+      "text_equal": true
+    },
+    {
+      "source": "index_split_058.html",
+      "output": "60-旧山河.md",
+      "characters_without_whitespace": 292,
+      "text_sha256": "c55bd7fa2891debb2394a98ae861e107996cae9b3fbabb0c1d50d31821c48c64",
+      "text_equal": true
+    }
+  ],
+  "original_filename": "旧山河 (刀尔登 [刀尔登]) (z-library.sk, 1lib.sk, z-lib.sk).epub"
+}

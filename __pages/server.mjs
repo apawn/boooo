@@ -36,6 +36,8 @@ const titles = {
   '免疫革命': ['免疫革命','汤姆·奥布赖恩','regrets','slate'],
   '命运：文在寅自传': ['命运：文在寅自传','文在寅 · 中文版','letters','slate'],
   '富兰克林自传': ['富兰克林自传','本杰明·富兰克林 · 唐长孺译','letters','ochre'],
+  '鸢回头': ['鸢回头','刀尔登 · 散文集','letters','olive'],
+  '旧山河': ['旧山河','刀尔登 · 历史随笔','letters','terracotta'],
 };
 const files = await readdir(root,{withFileTypes:true});
 const books = new Map();
@@ -53,9 +55,9 @@ for (const entry of files.filter(d=>d.isDirectory() && !d.name.startsWith('.') &
 }
 const order=[...new Set([...Object.keys(titles),...books.keys()])].filter(k=>books.has(k));
 const shelfCategories = [
-  {id:'history', title:'历史与社会', books:['国家为什么会失败（英汉短段对照版）','自由的窄廊（英汉对照版）','Why Nations Fail (English)','国家为什么会失败（中文版）']},
+  {id:'history', title:'历史与社会', books:['国家为什么会失败（英汉短段对照版）','自由的窄廊（英汉对照版）','Why Nations Fail (English)','国家为什么会失败（中文版）','旧山河']},
   {id:'literature', title:'文学与传记', books:['爱这个世界','法兰西第一女杰：罗兰夫人传','日瓦戈医生（上下册）','命运：文在寅自传','富兰克林自传']},
-  {id:'thought', title:'思想与人生', books:['临终前最后悔的五件事（英汉对照版）','介绍我自己的思想']},
+  {id:'thought', title:'思想与人生', books:['临终前最后悔的五件事（英汉对照版）','介绍我自己的思想','鸢回头']},
   {id:'trading', title:'交易与投资', books:['九种转换（中文版）','Nine Transitions（英文版）']},
   {id:'health', title:'健康与医学', books:['免疫功能90天复原方案','免疫革命']},
 ];
@@ -66,6 +68,8 @@ await wordbookStore.initialize();
 const gitSync=createGitSync(root,{beforeSync:()=>wordbookStore.drain()});
 const englishTitles = {nations:'Why Nations Fail', corridor:'The Narrow Corridor', regrets:'The Top Five Regrets of the Dying', letters:'Within Four Walls'};
 const importedEnglishTitles = {
+  '鸢回头':'',
+  '旧山河':'',
   '九种转换（中文版）':'Nine Transitions',
   'Nine Transitions（英文版）':'Nine Transitions',
   '法兰西第一女杰：罗兰夫人传':'',

@@ -1,0 +1,362 @@
+{
+  "format": "epub",
+  "source": "鸢回头.epub",
+  "source_sha256": "63e1f4bdd63991c3db5ae72c15804151751b35a71c294e53e5b2935c02724a18",
+  "method": "Original XHTML text and paragraph/table/footnote structure; no paraphrasing or OCR; split the combined body at original table-of-contents headings, preserving all text and remapping anchors",
+  "spine_documents": 5,
+  "documents_imported": 5,
+  "chapters": 33,
+  "images": 3,
+  "all_text_equal": true,
+  "unresolved_links": [],
+  "documents": [
+    {
+      "source": "OEBPS/Text/cover_page.xhtml",
+      "output": "01-封面.md",
+      "characters_without_whitespace": 0,
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0000.xhtml",
+      "output": "02-书名页.md",
+      "characters_without_whitespace": 22,
+      "text_sha256": "b355d35ada1da42dcb0fefcf314d37ebd4e3585170d00dde3371e47c9d3a6fa0",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0001.xhtml",
+      "output": "03-版权页.md",
+      "characters_without_whitespace": 499,
+      "text_sha256": "f5e28b1394c76888de7e7169b915dd627a997a11a55f966490b02d65e49ed65c",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0002.xhtml",
+      "output": "04-目录.md",
+      "characters_without_whitespace": 187,
+      "text_sha256": "6946da5c51618910d6211212e5b2603f41d88a26d0a44efee5b137ad1a84c726",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "05-前言.md",
+      "source_child_range": [
+        0,
+        19
+      ],
+      "characters_without_whitespace": 4598,
+      "text_sha256": "84196d6badd45c0a516b99ea92ad294628d1447a1b760d7a3b8f6b7f49754f72",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "06-孔子：美好社会的向往者.md",
+      "source_child_range": [
+        19,
+        26
+      ],
+      "characters_without_whitespace": 62,
+      "text_sha256": "3a5908a04222c496f1cbad6aadac1c68c96ec990c639c64d4d4b8ebb6da91139",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "07-我们在读什么？.md",
+      "source_child_range": [
+        26,
+        43
+      ],
+      "characters_without_whitespace": 3234,
+      "text_sha256": "46181d6ca844686c253a87a194e033fcb903cb767e29f5f83c8e82188360503c",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "08-要不要让孩子读《论语》？.md",
+      "source_child_range": [
+        43,
+        62
+      ],
+      "characters_without_whitespace": 3753,
+      "text_sha256": "062e63a120ff9f1942622bba04690783a83da17da09ac1be54e0a8dad80ba759",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "09-世有孔子.md",
+      "source_child_range": [
+        62,
+        88
+      ],
+      "characters_without_whitespace": 3598,
+      "text_sha256": "3c4cc58330f54781d73f664bf5eb20fdaf891e4ad7c2926404dd2540ebfa051d",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "10-无邪不成诗.md",
+      "source_child_range": [
+        88,
+        113
+      ],
+      "characters_without_whitespace": 3573,
+      "text_sha256": "e38c21210c18fbf55664390cbc44cff5ddc152b699c19f26a218a5bd002db867",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "11-格言的网罗.md",
+      "source_child_range": [
+        113,
+        135
+      ],
+      "characters_without_whitespace": 3611,
+      "text_sha256": "6c6d6d312784a2bd884d0969c9d429cbd3313dad8b59036dd7014d003395a234",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "12-知识的重负.md",
+      "source_child_range": [
+        135,
+        164
+      ],
+      "characters_without_whitespace": 3767,
+      "text_sha256": "fa7ff8915f2a9a2ce4a0a1437708c60db256a036f149ed7904cc47599e2cf687",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "13-走出森林.md",
+      "source_child_range": [
+        164,
+        186
+      ],
+      "characters_without_whitespace": 3496,
+      "text_sha256": "c62b6249c01cf979c97657892f1e318f2192131dc6f759c337ccece0e510c57c",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "14-见不见南子，这是个问题.md",
+      "source_child_range": [
+        186,
+        221
+      ],
+      "characters_without_whitespace": 3845,
+      "text_sha256": "37ba2c796ed07987cb579eaaaaabb15baa868b4760fa8da872ac6688d6df28ca",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "15-“不仕无义”？.md",
+      "source_child_range": [
+        221,
+        250
+      ],
+      "characters_without_whitespace": 3518,
+      "text_sha256": "6133201c82ff3a73649b1b3b097e1ae5b4452991cef1cd75b54735fdf74a1153",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "16-未闻之道.md",
+      "source_child_range": [
+        250,
+        284
+      ],
+      "characters_without_whitespace": 3803,
+      "text_sha256": "e74782b8007deef216a18145e97d2ef0df9d4e5d05eaac6bcd86836416ea1ad5",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "17-卫国故事.md",
+      "source_child_range": [
+        284,
+        315
+      ],
+      "characters_without_whitespace": 3897,
+      "text_sha256": "429e38a9b367d34b10abb1da36c5c2d3fb55eaf24b0724bc927f64f7ed5d1326",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "18-毋意.md",
+      "source_child_range": [
+        315,
+        338
+      ],
+      "characters_without_whitespace": 3779,
+      "text_sha256": "6a36bfc739e79e008e83280fa3959bbf3286990090f091c4142b95f93859ae0b",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "19-毋必.md",
+      "source_child_range": [
+        338,
+        362
+      ],
+      "characters_without_whitespace": 3686,
+      "text_sha256": "cebe7214ff43cdaed29f56aa4af5d05dc508dec36590aac410617d0b58ec6247",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "20-零钱与枝叶.md",
+      "source_child_range": [
+        362,
+        381
+      ],
+      "characters_without_whitespace": 3551,
+      "text_sha256": "c3d450ce782dca399ce6ff6a57fa9f66de62695310bac88267c2e9f9a0ce161a",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "21-老子：构建抽象世界的抵抗者.md",
+      "source_child_range": [
+        381,
+        388
+      ],
+      "characters_without_whitespace": 108,
+      "text_sha256": "d3485b907ca167b5504ae5a6c6c4957674cc6bfc6b43ad3d4760f431246618b0",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "22-世界的起点，还是思维的终点？.md",
+      "source_child_range": [
+        388,
+        409
+      ],
+      "characters_without_whitespace": 3544,
+      "text_sha256": "2f27581b0a2b8f3ada12fd2b1cfa594b1c544e02bfb4d50d3c0152391c67e651",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "23-老子与皇帝.md",
+      "source_child_range": [
+        409,
+        444
+      ],
+      "characters_without_whitespace": 3575,
+      "text_sha256": "cdea7b26d2377bc633459a5254e913820af56f76704c32122ffda800ac8fe2a5",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "24-庄子：有哲人气质的幻想家.md",
+      "source_child_range": [
+        444,
+        451
+      ],
+      "characters_without_whitespace": 96,
+      "text_sha256": "dfee2b209456c89b259b3b0322556d38dcb01f43d59304e006aa854c596a82c8",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "25-庄子的起点.md",
+      "source_child_range": [
+        451,
+        479
+      ],
+      "characters_without_whitespace": 3663,
+      "text_sha256": "1c31d5bcaf20f7e9f24b5c07b1a4a02c3320b6e77a864abbb99a99418519c5fc",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "26-鲲鹏、鹪鹩、蝴蝶.md",
+      "source_child_range": [
+        479,
+        508
+      ],
+      "characters_without_whitespace": 3645,
+      "text_sha256": "7d604f9655a0b9a60d2c9325b01a3e7d36b8755a257b90de9259429f30f872dd",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "27-从《胠箧》说起.md",
+      "source_child_range": [
+        508,
+        533
+      ],
+      "characters_without_whitespace": 3592,
+      "text_sha256": "ce8f46737e8196f358fbd8fa0bf77181dcefad4bf9a4d8dcd9c6f4ed6eb22a48",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "28-却曲.md",
+      "source_child_range": [
+        533,
+        563
+      ],
+      "characters_without_whitespace": 3484,
+      "text_sha256": "8cc324139ec5077629ae55e2f7bb1627af01982e918862246d37cdde45515807",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "29-生不如死？.md",
+      "source_child_range": [
+        563,
+        594
+      ],
+      "characters_without_whitespace": 3544,
+      "text_sha256": "70e95b36abc10e2f116c3f6beec6d891c7205d18bde5680a6f3ccf271291fee0",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "30-问题与解答.md",
+      "source_child_range": [
+        594,
+        621
+      ],
+      "characters_without_whitespace": 3554,
+      "text_sha256": "6db0b87129f0d7318b5b9a106203dc24a76fa1299046e5b9ea8e58ff1b005ea3",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "31-逸民与遗民.md",
+      "source_child_range": [
+        621,
+        648
+      ],
+      "characters_without_whitespace": 3532,
+      "text_sha256": "a61a54a6f6868387d1a0f3dd00a737057512f7975fdf62484de6b09ef8273ccd",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "32-游俎.md",
+      "source_child_range": [
+        648,
+        672
+      ],
+      "characters_without_whitespace": 3186,
+      "text_sha256": "c1d8f6c31ae424165b4feefaf5661f171d4274e4f7f3226de30688207b31c28c",
+      "text_equal": true
+    },
+    {
+      "source": "OEBPS/Text/part0003.xhtml",
+      "output": "33-结语：读与不读，懂与不懂.md",
+      "source_child_range": [
+        672,
+        697
+      ],
+      "characters_without_whitespace": 3621,
+      "text_sha256": "93117009bc5aa3e87d74f34ddc82c0467ad955730171d54ec9377544f30d7c7e",
+      "text_equal": true
+    }
+  ],
+  "original_filename": "鸢回头（刀尔登全新散文集，谈谈孔子，谈谈老庄。 犀利畅快，识见敏锐，解读古典思想的伟大之处和缺陷所在） (刀尔登) (z-library.sk, 1lib.sk, z-lib.sk).epub"
+}
