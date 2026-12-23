@@ -4,7 +4,7 @@ import {serveDictionary} from './dictionary/service.mjs';
 import {serveSource} from './dictionary/sources.mjs';
 import {serveRoots} from './dictionary/roots.mjs';
 import {createWordbookStore} from './dictionary/wordbook-store.mjs';
-import { defaultMandarin, mandarinVoices } from './speech/voices.mjs';
+import { mandarinVoices } from './speech/voices.mjs';
 import { serveSpeech, warmSpeech, closeSpeech } from './speech/engine.mjs';
 import { tocLabels, chapterLabel } from './labels.mjs';
 import { chapterOutline, headingLabels } from './chapter-outline.mjs';
@@ -106,7 +106,15 @@ const patterns={
   regrets:'<path d="M5 44q9-4 19 0t19 0M11 49q7-3 13 0t13 0M15 39a9 9 0 0 1 18 0M24 24v-4m-12 9-3-3m27 3 3-3"/>',
   letters:'<path d="M24 51V23m0 19q-11 0-12-10 9 0 12 10Zm0-6q10-1 12-11-11 2-12 11Zm0-5q-6-5-4-13 6 5 4 13Z"/>'
 };
-function cover(b){return '<span aria-hidden="true" class="cover '+b.color+'"><svg viewBox="0 0 48 60"><path d="M11 10h24m-20 3h16"/>'+patterns[b.motif]+'</svg></span>';}
+async function cover(b) {
+  const first=b.items[0];
+  if (/封面|front.matter|前置页/i.test(first.name)) {
+    const source=await readFile(path.join(b.dir,first.file),'utf8');
+    const image=source.match(/images\/[\w.\/-]+\.(?:jpe?g|png|webp)/i)?.[0];
+    if(image) return `<img class="cover" alt="" loading="lazy" src="${escape(asset(b,image))}">`;
+  }
+  return `<span aria-hidden="true" class="cover jacket ${b.color}"><span>${escape(b.title)}</span><svg viewBox="0 0 48 60">${patterns[b.motif]}</svg></span>`;
+}
 function start(b){return b.items.find(c=>/Preface|序言/.test(c.name)) || b.items[0];}
 function chapterBody(source,b,c) {
   const cleaned=source.replace(/^# (.+)$/m,(line,txt)=>{
@@ -132,30 +140,41 @@ function chapterBody(source,b,c) {
   }
   return sanitize(md.render(cleaned),{allowedTags:[...sanitize.defaults.allowedTags,'img','header','h1','sup','sub','figure','figcaption','details','summary'],allowedAttributes:{'*':['id','lang'],a:['href','name','title'],img:['src','alt','title','loading'],header:['class'],p:['class'],td:['colspan','rowspan'],th:['colspan','rowspan','scope']},transformTags:{a:transform,img:transform}});
 }
-function twig(){return '<svg viewBox="0 0 62 62" class="twig" aria-hidden="true"><path d="M3 49C3 22 7 7 43 4M7 24C11 15 14 13 23 10M8 17C12 19 16 18 19 14 15 14 11 15 8 17ZM15 10C15 6 17 3 22 2 21 6 19 8 15 10ZM6 27C1 23 1 19 2 16 5 18 7 22 6 27ZM24 7C29 12 33 11 36 8 31 7 29 6 24 7Z"/><circle cx="42" cy="4" r="1.2"/></svg>';}
-function borderDecor() {
-  const sprig='<svg class="sprig" aria-hidden="true" viewBox="0 0 120 12"><g fill="none" stroke="currentColor" stroke-width=".85"><path d="M2 7q15-4 33 0t33 0 38-1l12 1M27 6q-5-6-12-4 2 5 12 4Zm15 2q5 5 12 2-4-4-12-2Zm24-1q-4-6-12-5 3 5 12 5Zm18 0q5 6 13 3-4-5-13-3Z"/></g></svg>';
-  return [0,1,2,3].map(n=>'<i aria-hidden="true" class="corner c'+n+'">'+twig()+'</i>').join('') +
-    ['top','bottom','left','right'].map(side=>'<div aria-hidden="true" class="vine '+side+'">'+sprig.repeat(3)+'</div>').join('');
-}
-const typeControls='<div class="type-controls" aria-label="阅读显示"><button type="button" id="smaller" aria-label="减小字号" title="减小字号">A<span>−</span></button><button type="button" id="larger" aria-label="增大字号" title="增大字号">A<span>+</span></button><button type="button" id="background-toggle" aria-label="背景图" aria-pressed="true" title="关闭背景图，恢复纯色"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="16" cy="9" r="1.5"/><path d="m3 17 5-6 6 7 3-4 4 4"/></svg></button></div>';
-const voiceOptions = [...mandarinVoices].map(([key,voice]) =>
-  '<option value="'+key+'" data-description="'+escape(voice.description)+'" data-preview-text="'+escape(voice.previewText)+'"'+(key===defaultMandarin?' selected':'')+'>'+voice.name+'</option>').join('');
-const voiceDialog = '<dialog id="voice-dialog" aria-labelledby="voice-title"><h2 id="voice-title">中文音色</h2>'+
-  '<label>普通话女声 <select id="mandarin-voice">'+voiceOptions+'</select></label>'+
-  '<p id="voice-description"></p><p id="voice-preview-text"></p><audio id="voice-preview" controls preload="none" aria-label="中文音色试听"></audio>'+
-  '<form method="dialog"><button value="cancel">取消</button><button value="apply">使用此声音</button></form></dialog>';
-async function render(b,c) {
-  const i=b.items.indexOf(c), shelf=shelfCategories.map(category=>{
+const typeControls='<div class="type-controls" aria-label="阅读显示"><button type="button" id="smaller" aria-label="减小字号" title="减小字号">A<span>−</span></button><button type="button" id="larger" aria-label="增大字号" title="增大字号">A<span>+</span></button></div>';
+async function renderShelf() {
+  const filters=[], groups=[];
+  for(const category of shelfCategories) {
     const ids=order.filter(id=>category.books.includes(id));
-    if(!ids.length) return '';
-    const active=ids.includes(b.id);
-    const items=ids.map(id=>{
-    const book=books.get(id);
-    return '<a class="book-item" '+(id===b.id?'aria-current="true" ':'')+'href="'+escape(url(book,start(book)))+'">'+cover(book)+'<span><strong>'+escape(book.id==='Why Nations Fail (English)'?'国家为什么会失败':book.title)+'</strong>'+subtitle(importedEnglishTitles[book.id] ?? englishTitles[book.motif])+'<small>'+escape(book.edition)+'</small></span></a>';
-    }).join('');
-    return '<details class="shelf-category" data-category="'+category.id+'"'+(active?' data-current="true" open':'')+'><summary>'+icon('next')+'<span>'+escape(category.title)+'</span><span class="category-count" aria-label="'+ids.length+'本书">'+ids.length+'</span></summary><div class="category-books">'+items+'</div></details>';
-  }).join('');
+    if(!ids.length) continue;
+    filters.push(`<button data-filter="${category.id}" aria-pressed="false">${escape(category.title)}</button>`);
+    const items=await Promise.all(ids.map(async id=>{
+      const book=books.get(id);
+      const english=importedEnglishTitles[id] ?? englishTitles[book.motif];
+      return `<a class="book-item" data-category="${category.id}" href="${escape(url(book,start(book)))}" title="${escape(english || book.title)}">
+        ${await cover(book)}
+        <strong>${escape(book.title)}</strong>
+        <small>${escape(book.edition)}</small>
+      </a>`;
+    }));
+    groups.push(items.join(''));
+  }
+  return `<!doctype html><html lang="zh-CN"><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>藏书架</title><link rel="stylesheet" href="/shelf.css">
+    <script type="module" src="/shelf.js"></script><script type="module" src="/git-sync.js"></script>
+  </head><body>
+    <header><h1>${icon('shelf')}藏书架</h1><span id="count" role="status">${order.length} 本</span>
+      <label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" placeholder="搜索书名、作者" aria-label="搜索书籍"></label>
+      <footer class="sync-footer"><button id="sync-status-button" type="button" aria-label="刷新 Git 状态" aria-controls="sync-details" aria-expanded="false" title="刷新 Git 状态"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M20 10a8 8 0 1 0 0 5"/></svg></button><button id="sync-button" aria-label="Sync 同步" type="button" title="提交所有本地修改、rebase 并推送"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 6a8 8 0 0 1 14 6M18 18a8 8 0 0 1-14-6"/></svg></button><div class="sync-info"><p id="sync-status" role="status" aria-live="polite">尚未同步</p><div id="sync-details" aria-label="Git 状态与同步详情" hidden></div></div></footer>
+    </header>
+    <nav aria-label="书籍分类"><button data-filter="all" aria-pressed="true">全部</button>${filters.join('')}</nav>
+    <main id="book-list">${groups.join('')}</main><p id="empty" hidden>没有找到匹配的书籍</p>
+  </body></html>`;
+}
+
+async function render(b,c) {
+  const i=b.items.indexOf(c);
   const sources=await Promise.all(b.items.map(x=>readFile(path.join(b.dir,x.file),'utf8')));
   const chapters=b.items.map((x,j)=>{
     const [name,en]=chapterLabel(x,themeLabels.get(b.motif));
@@ -168,16 +187,42 @@ async function render(b,c) {
       return '<a class="subchapter-item" data-level="'+h.level+'" href="'+escape(url(b,x)+'#'+h.id)+'">'+escape(title)+subtitle(english)+'</a>';
     }).join('');
     return '<div class="chapter-group"><div class="chapter-row"><a class="chapter-item" '+(j===i?'aria-current="page" ':'')+'href="'+escape(url(b,x))+'"><span class="num">'+(x.number||'·')+'</span><span>'+escape(name)+subtitle(en)+'</span></a>'+
-      (headings.length?'<button class="chapter-toggle" type="button" aria-label="'+escape(name)+'的子标题" aria-controls="'+listId+'" aria-expanded="'+(j===i)+'" title="展开或收起子标题">'+icon('next')+'</button>':'')+'</div>'+
-      (headings.length?'<div class="chapter-sections" id="'+listId+'"'+(j===i?'':' hidden')+'>'+links+'</div>':'')+'</div>';
+      (headings.length?'<button class="chapter-toggle" type="button" aria-label="'+escape(name)+'的子标题" aria-controls="'+listId+'" aria-expanded="true" title="展开或收起子标题">'+icon('next')+'</button>':'')+'</div>'+
+      (headings.length?'<div class="chapter-sections" id="'+listId+'">'+links+'</div>':'')+'</div>';
   }).join('');
   const paging=[[-1,'上一章','previous'],[1,'下一章','next']].map(([d,label,arrow])=>b.items[i+d]?'<a href="'+escape(url(b,b.items[i+d]))+'">'+(d<0?icon(arrow):'')+label+(d>0?icon(arrow):'')+'</a>':'<span></span>').join('');
   const body=chapterBody(sources[i],b,c);
   const [chapterName]=chapterLabel(c,themeLabels.get(b.motif));
   const currentChapter=(c.number?'第'+Number(c.number)+'章 ':'')+chapterName;
-  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(c.name+' · '+b.title)+'</title><link rel="stylesheet" href="/dictionary/saladict/bundle.css"><link rel="stylesheet" href="/reader.css"><script src="/reader.js"></script><script src="/git-sync.js" type="module"></script><script src="/read-aloud.js" type="module"></script><script src="/dictionary.js" type="module"></script></head><body><div class="frame">'+borderDecor()+'<aside id="shelf"><header class="side-head"><span class="brand">'+icon('book')+'<span>藏书架'+subtitle('Bookshelf')+'</span></span><button class="toggle" aria-controls="book-list" aria-expanded="true" title="收起书架">'+icon('panel')+'</button></header><nav id="book-list" aria-label="所有书籍">'+shelf+'</nav><footer class="sync-footer"><button id="sync-status-button" type="button" aria-label="刷新 Git 状态" aria-controls="sync-details" aria-expanded="false" title="刷新 Git 状态"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M20 10a8 8 0 1 0 0 5"/></svg></button><button id="sync-button" aria-label="Sync 同步" type="button" title="提交所有本地修改、rebase 并推送"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 6a8 8 0 0 1 14 6M18 18a8 8 0 0 1-14-6"/></svg></button><div class="sync-info"><p id="sync-status" role="status" aria-live="polite">尚未同步</p><div id="sync-details" aria-label="Git 状态与同步详情" hidden></div></div></footer></aside><aside id="chapters"><header class="side-head"><span><strong>章节</strong>'+subtitle('Chapters')+'</span><span class="total">'+b.items.length+'</span></header><nav id="chapter-list" aria-label="章节目录">'+chapters+'</nav></aside><main id="reader"><header class="reader-bar"><span class="crumb">'+icon('book')+'<span class="crumb-book">'+escape(b.title)+'</span><span class="current-chapter" aria-label="当前章节">· '+escape(currentChapter)+'</span><span class="edition">'+escape(b.edition)+'</span></span>'+'<div class="reader-tools"><button id="voice-settings" type="button" aria-haspopup="dialog">中文音色</button>'+typeControls+'</div></header><div class="scroll" id="scroll" tabindex="-1"><article class="'+(b.edition==='英汉对照版'?'parallel':'')+'">'+body+'<nav class="paging" aria-label="翻章">'+paging+'</nav></article></div></main></div>'+voiceDialog+'</body></html>';
+  return `<!doctype html><html lang="zh-CN"><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>${escape(c.name+' · '+b.title)}</title>
+    <link rel="stylesheet" href="/dictionary/saladict/bundle.css">
+    <link rel="stylesheet" href="/reader.css">
+    <script src="/reader.js"></script>
+    <script type="module" src="/dictionary.js"></script>
+  </head><body><div class="frame">
+    <header class="reader-bar">
+      <a class="home" href="/" title="返回书架">${icon('shelf')}书架</a>
+      <button id="contents-toggle" aria-controls="chapters" title="收起目录">${icon('panel')}</button>
+      <div class="crumb"><strong class="crumb-book">${escape(b.title)}</strong>
+        <span class="current-chapter" aria-label="当前章节">${escape(currentChapter)}</span></div>
+      <div class="reader-tools">
+        ${typeControls}
+        <div class="reader-modes" role="group" aria-label="阅读模式">
+          <button data-mode="clean">纯净</button><button data-mode="background">背景</button>
+        </div>
+      </div>
+    </header>
+    <aside id="chapters"><header class="side-head">Contents</header>
+      <nav id="chapter-list" aria-label="章节目录">${chapters}</nav>
+    </aside>
+    <main id="reader"><div class="scroll" id="scroll" tabindex="-1">
+      <article class="${b.edition==='英汉对照版'?'parallel':''}">${body}<nav class="paging" aria-label="翻章">${paging}</nav></article>
+    </div></main>
+  </div></body></html>`;
 }
-const staticFiles={'/selection-toolbar.js':'text/javascript; charset=utf-8','/git-sync.js':'text/javascript; charset=utf-8','/dictionary/saladict/bundle.js':'text/javascript; charset=utf-8','/dictionary/saladict/bundle.css':'text/css; charset=utf-8','/dictionary.js':'text/javascript; charset=utf-8','/dictionary/word.js':'text/javascript; charset=utf-8','/assets/moonlit-waterfall.png':'image/png','/reading-text.js':'text/javascript; charset=utf-8','/reading-line.js':'text/javascript; charset=utf-8','/read-aloud.js':'text/javascript; charset=utf-8','/reader.js':'text/javascript; charset=utf-8','/reader.css':'text/css; charset=utf-8'};
+const staticFiles={'/shelf.js':'text/javascript; charset=utf-8','/shelf.css':'text/css; charset=utf-8','/selection-toolbar.js':'text/javascript; charset=utf-8','/git-sync.js':'text/javascript; charset=utf-8','/dictionary/saladict/bundle.js':'text/javascript; charset=utf-8','/dictionary/saladict/bundle.css':'text/css; charset=utf-8','/dictionary.js':'text/javascript; charset=utf-8','/dictionary/word.js':'text/javascript; charset=utf-8','/assets/moonlit-waterfall.png':'image/png','/reading-text.js':'text/javascript; charset=utf-8','/reading-line.js':'text/javascript; charset=utf-8','/read-aloud.js':'text/javascript; charset=utf-8','/reader.js':'text/javascript; charset=utf-8','/reader.css':'text/css; charset=utf-8'};
 const mediaTypes={'.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.gif':'image/gif','.webp':'image/webp'};
 const server=http.createServer(async(req,res)=>{
   try {
@@ -207,7 +252,13 @@ const server=http.createServer(async(req,res)=>{
         }
       }
     }else if(u.pathname==='/'){
-      const b=books.get(u.searchParams.get('book')??order[0]);const c=b && (u.searchParams.has('chapter')?b.items.find(c=>c.file===u.searchParams.get('chapter')):start(b));
+      if(!u.searchParams.has('book')){
+        const shelf=await renderShelf();
+        res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}).end(shelf);
+        return;
+      }
+      const b=books.get(u.searchParams.get('book'));
+      const c=b && (u.searchParams.has('chapter')?b.items.find(c=>c.file===u.searchParams.get('chapter')):start(b));
       if(c){const page=await render(b,c);res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}).end(page);return;}
     }
     res.writeHead(404).end('Not found');

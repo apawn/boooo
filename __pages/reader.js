@@ -4,34 +4,81 @@
     get(key) { try { return localStorage.getItem('books-reader.' + key); } catch { return null; } },
     set(key, value) { try { localStorage.setItem('books-reader.' + key, value); } catch {} }
   };
-  const compact = matchMedia('(max-width:620px)');
-  const foldKey = () => compact.matches ? 'mobileFolded' : 'folded';
-  const applyFold = () => { root.dataset.folded = local.get(foldKey()) || (compact.matches ? 'yes' : 'no'); };
-  const storedSize = Number(local.get('size'));
-  let size = storedSize >= 15 && storedSize <= 27 ? storedSize : 19;
-  applyFold();
-  root.dataset.background = local.get('background') === 'off' ? 'off' : 'on';
-  root.style.setProperty('--size', size + 'px');
+  const compact = matchMedia('(max-width:760px)');
+  const initialMode = local.get('mode') || (local.get('clean')==='on' ? 'clean' : 'background');
+  root.dataset.mode = initialMode==='clean' ? 'clean' : 'background';
+  // Both modes inherit the reader's existing clean-mode size preference.
+  const minSize=10, maxSize=27;
+  const savedSize=Number(local.get('cleanSize'));
+  let size=savedSize>=minSize && savedSize<=maxSize ? savedSize : 14;
+  root.style.setProperty('--size',size+'px');
   document.addEventListener('DOMContentLoaded', () => {
-    const backgroundToggle=document.querySelector('#background-toggle');
-    function updateBackgroundToggle() {
-      const enabled=root.dataset.background==='on';
-      backgroundToggle.setAttribute('aria-pressed',String(enabled));
-      backgroundToggle.title=enabled?'关闭背景图，恢复纯色':'显示山水背景图';
-    }
-    updateBackgroundToggle();
-    backgroundToggle.onclick=()=>{
-      root.dataset.background=root.dataset.background==='on'?'off':'on';
-      local.set('background',root.dataset.background);
-      updateBackgroundToggle();
-    };
     const article=document.querySelector('article');
-    const voiceButton=document.querySelector('#voice-settings');
+    const scroller=document.querySelector('#scroll');
+    const chapterList=document.querySelector('#chapter-list');
+    for(const link of chapterList.querySelectorAll('a')) {
+      const number=link.querySelector('.num');
+      if(number?.textContent==='·') number.classList.add('placeholder');
+      // The compact outline shows one line. Keep both titles available on hover.
+      const label=number ? number.nextElementSibling : link;
+      link.title=[...label.childNodes].map(node=>node.textContent).join(' · ');
+    }
+    for(const button of chapterList.querySelectorAll('.chapter-toggle')) {
+      const sections=document.getElementById(button.getAttribute('aria-controls'));
+      button.onclick=()=>{
+        sections.hidden=!sections.hidden;
+        button.setAttribute('aria-expanded',String(!sections.hidden));
+      };
+    }
+    function updateContents() {
+      const active=chapterList.querySelector('.subchapter-item[aria-current]') || chapterList.querySelector('.chapter-item[aria-current]');
+      active?.scrollIntoView({block:'nearest'});
+    }
+
+    const modes=document.querySelectorAll('.reader-modes button');
+    function updateAppearance() {
+      for(const button of modes) button.setAttribute('aria-pressed',String(button.dataset.mode===root.dataset.mode));
+    }
+    function visibleLine() {
+      if(!scroller.scrollTop) return null;
+      const {left,width,top}=scroller.getBoundingClientRect();
+      const x=left+width/2, y=top+32;
+      const caret=document.caretPositionFromPoint?.(x,y);
+      if(!caret) return document.caretRangeFromPoint?.(x,y);
+      const range=document.createRange();
+      range.setStart(caret.offsetNode,caret.offset);
+      range.collapse(true);
+      return range;
+    }
+    // Near the chapter end a shorter layout can clamp scrollTop. Keep the original
+    // text anchor for a round trip until the reader scrolls to another line.
+    let anchor;
+    function reflow(change) {
+      const offset=line=>line.getBoundingClientRect().top-scroller.getBoundingClientRect().top;
+      if(anchor?.scrollTop!==scroller.scrollTop) {
+        const line=visibleLine();
+        anchor=line && article.contains(line.startContainer) ? {line,top:offset(line)} : null;
+      }
+      change();
+      if(anchor) {
+        scroller.scrollTop+=offset(anchor.line)-anchor.top;
+        anchor.scrollTop=scroller.scrollTop;
+      }
+    }
+    function setMode(mode) {
+      if(root.dataset.mode===mode) return;
+      root.dataset.mode=mode;
+      local.set('mode',mode);
+      updateAppearance();
+    }
+    updateAppearance();
+    for(const button of modes) button.onclick=()=>setMode(button.dataset.mode);
+    const typeControls=document.querySelector('.type-controls');
     const emphasisOptions=[
       {key:'englishInitials',className:'emphasize-english',label:'英文词首',title:'加粗每个英文单词的首字母'},
       {key:'chineseInitials',className:'emphasize-chinese',label:'中文句首',title:'加粗每个中文句子的第一个汉字'},
     ];
-    // Mark once, then toggle only CSS: live speech ranges and text offsets stay valid.
+    // Mark once, then toggle only CSS: text offsets for annotations stay valid.
     const wordSegments=new Intl.Segmenter('en',{granularity:'word'});
     const sentenceSegments=new Intl.Segmenter('zh',{granularity:'sentence'});
     const blocks='p,h1,h2,h3,h4,h5,h6,li,figcaption,td,th';
@@ -90,45 +137,53 @@
         const enabled=button.getAttribute('aria-pressed')!=='true';
         apply(enabled);local.set(option.key,enabled?'yes':'no');
       };
-      voiceButton.before(button);
+      typeControls.before(button);
     }
-    const toggle = document.querySelector('.toggle');
-    const shelf = document.querySelector('#shelf');
-    for (const category of shelf.querySelectorAll('.shelf-category')) {
-      const key='category.'+category.dataset.category;
-      const saved=local.get(key);
-      if(saved==='open' || saved==='closed') category.open=saved==='open';
-      category.addEventListener('toggle',()=>local.set(key,category.open?'open':'closed'));
+    const toggle=document.querySelector('#contents-toggle');
+    const contents=document.querySelector('#chapters');
+    function showContents(open) {
+      contents.hidden=!open;
+      toggle.title=open?'收起目录':'展开目录';
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.setAttribute('aria-expanded',String(open));
+      if(open) updateContents();
     }
-    function updateToggle() {
-      const collapsed = root.dataset.folded === 'yes';
-      toggle.title = collapsed ? '展开书架' : '收起书架';
-      toggle.setAttribute('aria-label', toggle.title);
-      toggle.setAttribute('aria-expanded', String(!collapsed));
+    function restoreContents() {
+      showContents(!compact.matches && local.get('contents')!=='closed');
     }
-    function setFold(value) { root.dataset.folded=value; local.set(foldKey(),value);updateToggle(); }
-    updateToggle();
-    document.querySelector('#book-list').addEventListener('click', e => {
-      if (compact.matches && e.target.closest('a')) setFold('yes');
+    restoreContents();
+    compact.addEventListener('change',restoreContents);
+    toggle.onclick=()=>{
+      reflow(()=>showContents(contents.hidden));
+      if(!compact.matches) local.set('contents',contents.hidden?'closed':'open');
+    };
+    document.addEventListener('click',e=>{
+      if(e.target.closest('a[href="#chapters"]')) {
+        showContents(true);
+      } else if(compact.matches && !toggle.contains(e.target) && (!contents.contains(e.target) || e.target.closest('a'))) {
+        showContents(false);
+      }
     });
-    toggle.addEventListener('click', () => setFold(root.dataset.folded==='yes'?'no':'yes'));
-    document.addEventListener('keydown', e => {if(e.key==='Escape' && compact.matches){setFold('yes');toggle.focus();}});
-    document.addEventListener('click', e => {if(compact.matches && root.dataset.folded==='no' && !shelf.contains(e.target))setFold('yes');});
-    compact.addEventListener('change',()=>{applyFold();updateToggle();});
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && compact.matches && !contents.hidden) {
+        showContents(false);
+        toggle.focus();
+      }
+    });
     const smaller = document.querySelector('#smaller'), larger = document.querySelector('#larger');
-    function setSize(next) {
-      size = Math.max(15,Math.min(27,next)); root.style.setProperty('--size',size+'px');
-      local.set('size',String(size));smaller.disabled=size===15;larger.disabled=size===27;
+    function updateSizeButtons() {
+      smaller.disabled=size===minSize;
+      larger.disabled=size===maxSize;
     }
-    smaller.onclick=()=>setSize(size-2); larger.onclick=()=>setSize(size+2);setSize(size);
-    document.querySelectorAll('.chapter-toggle').forEach(button=>{
-      const sections=document.getElementById(button.getAttribute('aria-controls'));
-      button.addEventListener('click',()=>{
-        const expanded=button.getAttribute('aria-expanded')!=='true';
-        button.setAttribute('aria-expanded',String(expanded));
-        sections.hidden=!expanded;
-      });
-    });
+    function changeSize(direction) {
+      size=Math.max(minSize,Math.min(maxSize,size+direction));
+      root.style.setProperty('--size',size+'px');
+      local.set('cleanSize',String(size));
+      updateSizeButtons();
+    }
+    smaller.onclick=()=>reflow(()=>changeSize(-1));
+    larger.onclick=()=>reflow(()=>changeSize(1));
+    updateSizeButtons();
     const markSection=()=>{
       document.querySelectorAll('.subchapter-item').forEach(link=>{
         const active=location.hash && link.href===location.href;
@@ -138,11 +193,11 @@
     };
     markSection();
     window.addEventListener('hashchange',markSection);
-    document.querySelector('.subchapter-item[aria-current], .chapter-item[aria-current]')?.scrollIntoView({block:'nearest'});
-    const scroller=document.querySelector('#scroll');
+    updateContents();
     const chapterLink=document.querySelector('.chapter-item[aria-current]');
     if(scroller && chapterLink) {
       const chapterURL=new URL(chapterLink.href);
+      local.set('lastChapter.'+chapterURL.searchParams.get('book'),chapterURL.searchParams.get('chapter'));
       const positionKey='position.'+JSON.stringify([chapterURL.searchParams.get('book'),chapterURL.searchParams.get('chapter')]);
       const saved=Number(local.get(positionKey));
       // Explicit word/highlight links take precedence over the last viewport position.
